@@ -1,0 +1,13 @@
+{
+  "name": "wild-horizons",
+  "version": "1.0.0",
+  "description": "a dataset of planet's most intresting places",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+
+    "start": "node server.js"
+  },
+  "author": "Rupesh",
+  "license": "ISC"
+}
