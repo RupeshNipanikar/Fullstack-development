@@ -27,6 +27,15 @@ const server = http.createServer( async (req, res) => {
 
 
     }
+    else if(req.url.startsWith('/api/country') && req.method === 'GET' ){
+        const country = req.url.split('/').pop()
+        const filteredData = destinations.filter((destination) => {
+            return destination.country.toLowerCase() === country.toLowerCase()
+        })
+            sendJSONResponse(res, 200, filteredData)
+
+
+    }
     else{
         sendJSONResponse(res, 404, error)
 
