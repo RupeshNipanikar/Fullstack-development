@@ -1,6 +1,7 @@
 import http from 'node:http'
 import { getDataFromDB } from './db.js'
 import { sendJSONResponse } from './sendJSONResponse.js'
+import { getDataByPathParams } from './getDataByPathParams.js'
 
 const PORT = 8000
 
@@ -20,18 +21,17 @@ const server = http.createServer( async (req, res) => {
     }
     else if(req.url.startsWith('/api/continent') && req.method === 'GET' ){
         const continent = req.url.split('/').pop()
-        const filteredData = destinations.filter((destination) => {
-            return destination.continent.toLowerCase() === continent.toLowerCase()
-        })
+        const filteredData =  getDataByPathParams(destinations, 'continent', continent) 
+         
             sendJSONResponse(res, 200, filteredData)
 
 
     }
     else if(req.url.startsWith('/api/country') && req.method === 'GET' ){
         const country = req.url.split('/').pop()
-        const filteredData = destinations.filter((destination) => {
-            return destination.country.toLowerCase() === country.toLowerCase()
-        })
+        
+        const filteredData = getDataByPathParams(destinations, 'country', country)
+        
             sendJSONResponse(res, 200, filteredData)
 
 
